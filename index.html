@@ -10,16 +10,17 @@
 :root{--bg:#f3f6f4;--ink:#17252a;--mute:#5b6b70;--card:#fff;--line:#d5dfdc;--teal:#1b6670;--amber:#c28a2b;--soft:#e4f0ee}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1a1d;--ink:#e6efee;--mute:#9db0b3;--card:#16262a;--line:#2a3f44;--teal:#5fc0c9;--amber:#e0b05a;--soft:#1b3237}}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,sans-serif;line-height:1.9;font-weight:300}
 header{padding:56px 20px 40px;max-width:860px;margin:auto}
 h1{font-family:'Amiri',serif;font-size:clamp(2rem,6vw,3.4rem);line-height:1.35;margin:0 0 12px;font-weight:700}
 .sub{color:var(--mute);margin:0}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav div{max-width:860px;margin:auto;display:flex;gap:6px;padding:10px 20px;overflow-x:auto}
-nav button{font:inherit;font-weight:400;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav div{max-width:1100px;margin:auto;display:flex;gap:6px;padding:10px 20px;overflow-x:auto}
+nav button{font:inherit;font-weight:400;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0}
 nav button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
 nav button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-main{max-width:860px;margin:auto;padding:28px 20px 60px}
+main{max-width:860px;margin:auto;padding:28px 20px 60px;min-height:55vh}
 section[hidden]{display:none}
 h2{font-family:'Amiri',serif;font-size:1.8rem;margin:0 0 6px}
 h3{font-weight:600;font-size:1.1rem;margin:28px 0 8px;color:var(--teal)}
@@ -31,23 +32,37 @@ th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-a
 th{background:var(--soft);font-weight:600}
 ul,ol{padding-right:22px}
 .note{color:var(--mute);font-size:.9rem}
-footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-size:.9rem}
+.team-intro{color:var(--mute);margin:0 0 20px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:22px 0}
+.person-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.person-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--teal);font-size:25px}
+.person-card h3{margin:8px 0 4px}
+.person-card p{color:var(--mute);font-size:.9rem;margin:0}
+footer{max-width:860px;margin:auto;padding:0 20px 30px;color:var(--mute);font-size:.85rem;text-align:center}
+.school-name{display:inline-block;margin:18px 0 0;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--teal);font-weight:600}
 </style>
 </head>
 <body>
 <header>
 <h1>التحيز الخوارزمي في الذكاء الاصطناعي</h1>
 <p class="sub">البرمجة والذكاء الاصطناعي – الصف الثاني الثانوي – الترم الأول – الفصل 1 – الدرس 1-4: القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي</p>
+<p class="school-name">مدرسة أم خنان الثانوية المشتركة</p>
 </header>
-<nav><div role="tablist">
-<button role="tab" aria-selected="true" data-t="s1">كيف يتعلم الذكاء الاصطناعي</button>
-<button role="tab" aria-selected="false" data-t="a">أنواع التحيز وأثره</button>
-<button role="tab" aria-selected="false" data-t="b">التجربة</button>
-<button role="tab" aria-selected="false" data-t="c">المبادئ الأخلاقية</button>
-<button role="tab" aria-selected="false" data-t="s5">هل تكفي الحلول؟</button>
-</div></nav>
-<main>
 
+<nav aria-label="أقسام الموقع">
+<div role="tablist" aria-label="أقسام البحث">
+<button type="button" role="tab" aria-selected="true" data-t="s1">كيف يتعلم الذكاء الاصطناعي</button>
+<button type="button" role="tab" aria-selected="false" data-t="a">أنواع التحيز وأثره</button>
+<button type="button" role="tab" aria-selected="false" data-t="b">التجربة</button>
+<button type="button" role="tab" aria-selected="false" data-t="c">المبادئ الأخلاقية</button>
+<button type="button" role="tab" aria-selected="false" data-t="s5">هل تكفي الحلول؟</button>
+<button type="button" role="tab" aria-selected="false" data-t="team">فريق العمل</button>
+<button type="button" role="tab" aria-selected="false" data-t="supervisors">المشرفون</button>
+<button type="button" role="tab" aria-selected="false" data-t="sources">المصادر</button>
+</div>
+</nav>
+
+<main>
 <section id="s1">
 <h2>كيف يتعلم الذكاء الاصطناعي التوليدي من البيانات؟ وكيف يؤدي ضعف التنوع فيها إلى التحيز؟</h2>
 <div class="q"><strong>السؤال:</strong> كيف تتعلم أدوات الذكاء الاصطناعي التوليدي من البيانات، وكيف يؤدي ضعف تنوع هذه البيانات إلى نشوء التحيز؟</div>
@@ -75,7 +90,6 @@ footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-si
 <h3>الخلاصة</h3>
 <p>يتعلم الذكاء الاصطناعي التوليدي أنماطه من بيانات التدريب، وكلما قلّ تمثيل هذه البيانات للواقع زاد احتمال تحيّز مخرجاته. ويحدث ذلك بسبب نقص بيانات عن بعض الفئات، أو لأن البيانات تعكس تمييزًا قديمًا، أو لأن قرارات التصميم غير سليمة. ولذلك يقوم الاستخدام المسؤول على التحقق من التحيز، والقدرة على شرح القرارات، ومعرفة من المسؤول، مسترشدين بالعدالة والشفافية وحماية الخصوصية والمساءلة.</p>
 </section>
-
 
 <section id="a" hidden>
 <h2>أنواع التحيز في المحتوى المولَّد بالذكاء الاصطناعي وأثرها على العدالة</h2>
@@ -177,7 +191,6 @@ footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-si
 <li><strong>طريقة الاستخدام والسياق:</strong> فالنظام نفسه قد يؤدي إلى نتائج مختلفة بحسب كيفية استخدامه.</li>
 </ol>
 <p>لكل سبب علاج مختلف، ولذلك نقيّم كل حل بمقدار ما يعالجه من هذه الأسباب. وهل يكفي حل واحد للقضاء على التحيز؟ الإجابة أن كل حل يعالج جزءًا من الأسباب ويقف عند حدود لا يتجاوزها.</p>
-
 <h3>الحل الأول: تنويع البيانات</h3>
 <p><strong>ما يحققه:</strong> يعالج السبب الأول مباشرة. ويوصي الكتاب بفحص مدى تمثيل البيانات قبل اعتماد النظام.</p>
 <p><em>مثال:</em> إذا دُرّب نظام تعرّف على الوجه على صور قليلة جدًا لفئة معينة فستقل دقته معها، وإضافة صور متنوعة من هذه الفئة ترفع دقته.</p>
@@ -189,7 +202,6 @@ footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-si
 <li>يزيد مخاوف الخصوصية، لأن جمع بيانات أكثر عن الأشخاص يتصل بقضية الجمع الجماعي للبيانات الشخصية.</li>
 </ul>
 <p><strong>التقييم: فعّال جزئيًا.</strong> يعالج أهم الأسباب لكنه لا يعالجها كلها.</p>
-
 <h3>الحل الثاني: مراجعة المخرجات</h3>
 <p><strong>ما يحققه:</strong> تفحص النتائج النهائية فتكشف أثر أي سبب من الأسباب الأربعة، وهذه ميزتها على تنويع البيانات. ومن أدواتها في الكتاب: اختبار النتائج عبر فئات مختلفة، والتحقق من المخرجات ومصادرها لأن النظام قد يولّد معلومات غير صحيحة تبدو مقنعة (الهلوسة)، والإشراف البشري كلما ارتفع أثر القرار.</p>
 <p><em>مثال:</em> تأكيد طبيب بشري لتشخيص الذكاء الاصطناعي لصور الأشعة السينية بدلًا من تركه للنظام وحده.</p>
@@ -201,7 +213,6 @@ footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-si
 <li>تحتاج وقتًا وخبرة، وقد يصعب تطبيقها على كل قرار.</li>
 </ul>
 <p><strong>التقييم: فعّالة جزئيًا (الأوسع كشفًا)</strong>، لكنها لا تصلح سببه.</p>
-
 <h3>الحل الثالث: ميثاق الاستخدام</h3>
 <p><strong>ما يحققه:</strong> قواعد تحوّل المبادئ الأربعة (العدالة والشفافية وحماية الخصوصية والمساءلة) إلى التزامات عملية، كاشتراط اختبار النظام على فئات مختلفة قبل اعتماده. وقوته في تحديد المسؤوليات؛ فالمساءلة تعني تحديد الجهات المسؤولة عن النظام وقراراته وإمكان محاسبتها، وهي غير القدرة على شرح القرار.</p>
 <p><strong>حدوده:</strong></p>
@@ -212,7 +223,6 @@ footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-si
 <li><strong>لا يفسّر القرارات:</strong> فتحديد من يُحاسَب غير فهم سبب القرار.</li>
 </ul>
 <p><strong>التقييم: داعم غير مباشر.</strong> ينظّم العمل ويحدد المسؤول، لكنه لا يزيل التحيز بنفسه.</p>
-
 <h3>ملخص التقييم</h3>
 <div class="tw"><table>
 <tr><th>الحل</th><th>السبب الذي يعالجه</th><th>أبرز حدوده</th><th>التقييم</th></tr>
@@ -220,7 +230,6 @@ footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-si
 <tr><td>مراجعة المخرجات</td><td>أثر أي سبب في النتيجة النهائية</td><td>يعوقها الصندوق الأسود، وتكشف المشكلة بعد وقوعها ولا تعالج جذرها</td><td>فعّالة جزئيًا (الأوسع كشفًا)</td></tr>
 <tr><td>ميثاق الاستخدام</td><td>غياب القواعد وتحديد المسؤولية</td><td>مبادئ لا أداة تقنية، ويعتمد على الالتزام به، ويحتاج تكييفًا لكل سياق</td><td>داعم غير مباشر</td></tr>
 </table></div>
-
 <h3>تطبيق عملي</h3>
 <p><strong>مثال الكتاب:</strong> تريد مدرسة استخدام كاميرات التعرف على الوجه عند البوابة لتسجيل الحضور. فيقتضي <strong>تنويع البيانات</strong> أن يُدرَّب النظام ويُختبر على وجوه متنوعة. وتقتضي <strong>مراجعة المخرجات</strong> قياس نسبة الخطأ بين الطلاب المختلفين ومراجعة بشرية لحالات الخطأ. ويحدد <strong>الميثاق</strong> هل المدرسة أم الشركة المصنّعة مسؤولة عند الخطأ، ويحمي بيانات الطلاب. ومع ذلك قد تبقى أخطاء مصدرها تصميم النظام نفسه، فيظل القرار النهائي للإنسان.</p>
 <p><strong>مثالان من خارج الكتاب:</strong> (1) أظهرت دراسة Gender Shades (2018) أن أنظمة تجارية لتحليل الوجوه أخطأت مع النساء ذوات البشرة الداكنة أكثر بكثير من الرجال ذوي البشرة الفاتحة، مما يؤكد أثر عدم تمثيل البيانات. (2) ذكرت رويترز (2018) أن أمازون تخلت عن أداة توظيف آلية تعلمت من سير ذاتية لعقد كامل معظمها لرجال، فأخذت تقلل تقييم السير المرتبطة بالنساء؛ وأن تعديلها لتتجاهل مصطلحات بعينها لم يضمن ألا تبتكر طرقًا تمييزية أخرى. وهذا مثال على النزعات السابقة في البيانات وعلى المتغير البديل.</p>
@@ -228,59 +237,55 @@ footer{max-width:860px;margin:auto;padding:0 20px 40px;color:var(--mute);font-si
 <p>تحدّ الحلول الثلاثة من التحيز لكنها لا تلغيه: <strong>تنويع البيانات</strong> يعالج أهم أسبابه لكن ليس كلها، و<strong>مراجعة المخرجات</strong> أوسعها كشفًا لكنها تتعثر عند الصندوق الأسود ولا تعالج الجذر، و<strong>الميثاق</strong> يحدد المسؤولية ويضمن الاستمرار لكنه غير تقني. لذلك تعمل أفضل حين تجتمع في طبقات، على غرار فكرة الدفاع في العمق، حيث تقلل الطبقات المتعددة الخطر إذا فشلت إحداها. والأحكام الأخلاقية لا تُترك بالكامل للذكاء الاصطناعي، وتزداد الحاجة إلى الإشراف البشري كلما ارتفع أثر القرار.</p>
 </section>
 
-</main>
-<footer>
-<strong>المصادر:</strong> كتاب البرمجة والذكاء الاصطناعي، الصف الثاني الثانوي، الترم الأول، الفصل 1، الدرس 1-4 (ص 24–30).
-Dastin, J. (2018). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters.
-Buolamwini, J. &amp; Gebru, T. (2018). Gender Shades. Proceedings of Machine Learning Research, 81.
-</footer>
-<script>
-const tabs=document.querySelectorAll('nav button');
-tabs.forEach(b=>b.addEventListener('click',()=>{
-  tabs.forEach(x=>x.setAttribute('aria-selected',x===b));
-  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.t);
-  window.scrollTo({top:0});
-}));
-</script>
-<style>
-.ex{max-width:820px;margin:40px auto;padding:0 20px;direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif;line-height:1.9;color:#1d2a2e}
-.ex h2{font-size:22px;color:#14565f;margin:32px 0 10px;padding-right:14px;border-right:5px solid #b58a3c}
-.ex ol{padding-right:22px}
-.ex .en{direction:ltr;text-align:left}
-.ex .team{background:#f6f1e7;border:1px solid #d9d2c3;border-radius:8px;padding:22px}
-.ex .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;list-style:none;padding:0;margin:0 0 18px}
-.ex .names li{background:#fff;border:1px solid #d9d2c3;border-radius:6px;padding:8px 14px}
-.ex .meta p{margin:4px 0}
-</style>
+<section id="team" hidden>
+<h2>فريق العمل</h2>
+<p class="team-intro">إعداد وتنفيذ البحث</p>
+<div class="team-grid">
+<div class="person-card"><div class="person-icon">👤</div><h3>ريم محي الدين عبدالوهاب</h3><p>عضو فريق العمل</p></div>
+<div class="person-card"><div class="person-icon">👤</div><h3>هدير عبدالمقصود حنفي</h3><p>عضو فريق العمل</p></div>
+<div class="person-card"><div class="person-icon">👤</div><h3>جني محمد عمر سيد</h3><p>عضو فريق العمل</p></div>
+<div class="person-card"><div class="person-icon">👤</div><h3>نغم محمد عبدالوهاب</h3><p>عضو فريق العمل</p></div>
+<div class="person-card"><div class="person-icon">👤</div><h3>رضوي ماهر احمد</h3><p>عضو فريق العمل</p></div>
+<div class="person-card"><div class="person-icon">👤</div><h3>نهال محمد محمد احمد</h3><p>عضو فريق العمل</p></div>
+</div>
+</section>
 
-<div class="ex">
+<section id="supervisors" hidden>
+<h2>المشرفون</h2>
+<p class="team-intro">تحت إشراف</p>
+<div class="team-grid">
+<div class="person-card"><div class="person-icon">🎓</div><h3>أ / ساميه علي</h3><p>المشرفة على البحث</p></div>
+</div>
+</section>
 
+<section id="sources" hidden>
 <h2>المصادر والمراجع</h2>
-<p><strong>المصدر الأساسي:</strong></p>
-<ol>
-<li>كتاب البرمجة والذكاء الاصطناعي – الصف الثاني الثانوي – الترم الأول، الفصل 1، الدرس 1-4 «القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي» (ص 24–30).</li>
-</ol>
-<p><strong>مصادر إضافية (لتوثيق الأمثلة فقط):</strong></p>
-<ol class="en">
-<li>Dastin, J. (2018). <em>Amazon scraps secret AI recruiting tool that showed bias against women.</em> Reuters.</li>
-<li>Buolamwini, J. &amp; Gebru, T. (2018). <em>Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification.</em> Proceedings of Machine Learning Research, 81.</li>
-</ol>
-
-<h2>إعداد فريق العمل</h2>
-<div class="team">
-<ul class="names">
-<li>ريم محي الدين عبدالوهاب</li>
-<li>هدير عبدالمقصود حنفي</li>
-<li>جني محمد عمر سيد</li>
-<li>نغم محمد عبدالوهاب</li>
-<li>نهال محمد محمد احمد</li>
-<li>رضوي ماهر احمد</li>
+<div class="def">
+<strong>المصادر:</strong>
+<ul>
+<li>كتاب البرمجة والذكاء الاصطناعي، الصف الثاني الثانوي، الترم الأول، الفصل 1، الدرس 1-4 (ص 24–30).</li>
+<li>Dastin, J. (2018). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters.</li>
+<li>Buolamwini, J. &amp; Gebru, T. (2018). Gender Shades. Proceedings of Machine Learning Research, 81.</li>
 </ul>
-<div class="meta">
-<p><strong>اسم المشرف:</strong> أ/ ساميه علي</p>
-<p><strong>اسم المدرسة:</strong> ام خنان الثانويه المشتركه</p>
 </div>
-</div>
+</section>
+</main>
 
-</div></body>
+<footer>التحيز الخوارزمي في الذكاء الاصطناعي<br>مدرسة أم خنان الثانوية المشتركة</footer>
+
+<script>
+const tabs = document.querySelectorAll('nav button[role="tab"]');
+const sections = document.querySelectorAll('main section');
+
+tabs.forEach(button => {
+  button.addEventListener('click', () => {
+    tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab === button)));
+    sections.forEach(section => {
+      section.hidden = section.id !== button.dataset.t;
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+</script>
+</body>
 </html>
